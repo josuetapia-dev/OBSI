@@ -1,0 +1,220 @@
+---
+/**
+ * Pie de página: logo, frase, contacto, redes y enlaces a las secciones.
+ * Lo usa src/pages/index.astro.
+ */
+import Logo from './Logo.astro';
+import Icono from './Icono.astro';
+import { contacto, servicios, enlaceWhatsApp } from '../data/sitio';
+
+const anio = new Date().getFullYear();
+const redes = [
+  { nombre: 'instagram', href: contacto.redes.instagram, texto: 'Instagram' },
+  { nombre: 'facebook', href: contacto.redes.facebook, texto: 'Facebook' },
+  { nombre: 'linkedin', href: contacto.redes.linkedin, texto: 'LinkedIn' },
+  { nombre: 'github', href: contacto.redes.github, texto: 'GitHub' },
+].filter((r) => r.href !== '#'); // solo se muestran las redes que ya tienen enlace real
+---
+
+<footer class="pie">
+  <div class="contenedor columnas">
+    <div class="marca">
+      <Logo tamano={44} />
+      <p>Desarrollamos software a la medida: apps móviles, sistemas web y automatización para empresas.</p>
+      {
+        redes.length > 0 && (
+          <div class="redes">
+            {redes.map((r) => (
+              <a href={r.href} aria-label={r.texto} target="_blank" rel="noopener">
+                <Icono nombre={r.nombre as 'instagram' | 'facebook' | 'linkedin' | 'github'} />
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <div>
+      <h4>Servicios</h4>
+      <ul>{servicios.map((s) => <li><a href="#servicios">{s.titulo}</a></li>)}</ul>
+    </div>
+
+    <div>
+      <h4>OBSI</h4>
+      <ul>
+        <li><a href="#proceso">Cómo trabajamos</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Contacto</h4>
+      <ul class="contacto">
+        <li><Icono nombre="whatsapp" /><a href={enlaceWhatsApp()} target="_blank" rel="noopener">{contacto.telefonoVisible}</a></li>
+        <li><Icono nombre="correo" /><a href={`mailto:${contacto.correo}`}>{contacto.correo}</a></li>
+        <li><Icono nombre="ubicacion" /><span>{contacto.ciudad}</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="contenedor legal">
+    <span>© {anio} OBSI. Tecnología hecha en Veracruz.</span>
+    <!-- SUPUESTO: aviso de privacidad pendiente; es obligatorio en México si se recaban datos personales. -->
+    <a href="#">Aviso de privacidad</a>
+  </div>
+</footer>
+
+<!-- Botón flotante de WhatsApp. Aparece solo cuando la portada ya salió de pantalla:
+     en la portada ya está el botón principal y tener dos a la vista divide la atención. -->
+<a class="flotante" href={enlaceWhatsApp()} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-flotante>
+  <Icono nombre="whatsapp" />
+</a>
+
+<script>
+  const flotante = document.querySelector<HTMLElement>('[data-flotante]')!;
+  const portada = document.querySelector('.portada');
+  if (!portada || !('IntersectionObserver' in window)) {
+    flotante.classList.add('visible');
+  } else {
+    // Mientras se vea al menos un 15% de la portada, el botón queda oculto.
+    new IntersectionObserver(([entrada]) => flotante.classList.toggle('visible', !entrada.isIntersecting), {
+      threshold: 0.15,
+    }).observe(portada);
+  }
+</script>
+
+<style>
+  .pie {
+    padding: 80px 0 32px;
+    border-top: 1px solid var(--borde);
+    background: linear-gradient(180deg, transparent, rgba(10, 22, 64, 0.5));
+  }
+  .columnas {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: 40px;
+  }
+  .marca p {
+    max-width: 320px;
+    margin-top: 18px;
+    color: var(--texto-suave);
+    font-size: 15px;
+  }
+  .redes {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .redes a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--borde-fuerte);
+    color: var(--azul-200);
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .redes a:hover {
+    background: var(--azul-600);
+    color: #fff;
+  }
+  .redes :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  h4 {
+    margin: 6px 0 16px;
+    font-family: var(--fuente-titulo);
+    font-size: 15px;
+    color: #fff;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--texto-suave);
+  }
+  ul a:hover {
+    color: #fff;
+  }
+  .contacto li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .contacto :global(svg) {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--acento);
+  }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 60px;
+    padding-top: 24px;
+    /* espacio para que el botón flotante de WhatsApp no tape el enlace */
+    padding-right: 76px;
+    border-top: 1px solid var(--borde);
+    font-size: 14px;
+    color: var(--texto-tenue);
+  }
+  .flotante {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--whatsapp);
+    color: #fff;
+    box-shadow: 0 12px 30px -8px rgba(31, 174, 91, 0.8);
+    /* oculto hasta que se sale de la portada */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px) scale(0.85);
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease,
+      visibility 0.35s;
+  }
+  .flotante.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .flotante.visible:hover {
+    transform: scale(1.08);
+  }
+  .flotante :global(svg) {
+    width: 30px;
+    height: 30px;
+  }
+
+  @media (max-width: 860px) {
+    .columnas {
+      grid-template-columns: 1fr 1fr;
+    }
+    .marca {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 520px) {
+    .columnas {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

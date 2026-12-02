@@ -1,0 +1,76 @@
+---
+/**
+ * Plantilla base de todas las páginas.
+ * Responsabilidad: el <head> (título, descripción, fuentes, ícono, etiquetas para redes)
+ * y cargar los estilos globales y el script de animaciones (GSAP).
+ * La usa src/pages/index.astro (y cualquier página nueva que se agregue).
+ */
+import '../styles/global.css';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+}
+
+const {
+  titulo = 'OBSI | Desarrollo de software en Veracruz',
+  descripcion = 'Desarrollamos software a la medida: apps móviles, sistemas web y automatización para empresas. Tecnología hecha en Veracruz.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#060b1f" />
+    <!-- Prepara las animaciones antes de pintar la página, para que nada "parpadee".
+         Si el visitante pidió "reducir movimiento", se usan solo desvanecimientos (anim-suave),
+         salvo que la URL traiga ?movimiento=completo (útil para revisar el sitio).
+         Si el script de animaciones no carga en 6 s, se quita .anim para que nada quede oculto. -->
+    <script is:inline>
+      // Al RECARGAR, siempre empezar en el inicio de la página:
+      // 1) el navegador no debe restaurar el scroll donde estaba (scrollRestoration = 'manual');
+      // 2) si la URL quedó con un ancla del menú (#equipo), se quita para que no salte a esa sección.
+      // Un enlace compartido con ancla (obsi…/#proyectos) abierto por primera vez sí lleva a su sección.
+      (function () {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (nav && nav.type === 'reload' && location.hash) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+      })();
+      (function () {
+        var r = document.documentElement;
+        var completo = location.search.indexOf('movimiento=completo') !== -1;
+        r.classList.add('anim');
+        if (!completo && matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('anim-suave');
+        setTimeout(function () {
+          if (!r.classList.contains('anim-listo')) r.classList.remove('anim');
+        }, 6000);
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/marca/obsi-icono.svg" />
+
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Michroma&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="solo-lector" href="#contenido">Saltar al contenido</a>
+    <slot />
+    <script>
+      import '../scripts/animaciones.ts';
+    </script>
+  </body>
+</html>

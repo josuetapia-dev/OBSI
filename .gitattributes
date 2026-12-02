@@ -1,0 +1,5 @@
+# Saltos de línea LF en el repositorio para todo el equipo (Windows, Mac, Linux y Netlify)
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.jpg binary

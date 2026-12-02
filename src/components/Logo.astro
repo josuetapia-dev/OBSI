@@ -1,0 +1,33 @@
+---
+/**
+ * Logo de OBSI: isotipo (nube con la "O") + la palabra OBSI.
+ * Responsabilidad: mostrar el logo en cualquier tamaño. Lo usan Encabezado y Pie.
+ * El isotipo es el mismo archivo que public/marca/obsi-icono.svg; cuando llegue la versión
+ * mejorada con Gemini, se cambia la imagen aquí y en public/marca/.
+ */
+interface Props {
+  tamano?: number;
+}
+const { tamano = 38 } = Astro.props;
+---
+
+<a href="/" class="logo" aria-label="OBSI, ir al inicio">
+  <img src="/marca/obsi-icono.svg" alt="" width={tamano} height={tamano} />
+  <span style={`font-size:${tamano * 0.52}px`}>OBSI</span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo img {
+    filter: drop-shadow(0 4px 14px rgba(33, 71, 214, 0.55));
+  }
+  .logo span {
+    font-family: var(--fuente-marca);
+    letter-spacing: 0.12em;
+    color: #fff;
+  }
+</style>

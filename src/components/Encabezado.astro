@@ -1,0 +1,171 @@
+---
+/**
+ * Encabezado fijo con logo, menú y botón de WhatsApp.
+ * Responsabilidad: la navegación entre secciones. En celular el menú se abre con un botón.
+ * Lo usa src/pages/index.astro.
+ */
+import Logo from './Logo.astro';
+import Icono from './Icono.astro';
+import { enlaceWhatsApp } from '../data/sitio';
+
+const enlaces = [
+  { texto: 'Servicios', href: '#servicios' },
+  { texto: 'Cómo trabajamos', href: '#proceso' },
+  { texto: 'Proyectos', href: '#proyectos' },
+  { texto: 'Equipo', href: '#equipo' },
+  { texto: 'Preguntas', href: '#preguntas' },
+];
+---
+
+<header class="encabezado" data-encabezado>
+  <div class="contenedor barra">
+    <Logo />
+    <nav id="menu-principal" class="menu" aria-label="Principal">
+      {enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
+      <a class="boton boton-principal menu-cta-movil" href={enlaceWhatsApp()} target="_blank" rel="noopener">
+        <Icono nombre="whatsapp" /> Platiquemos por WhatsApp
+      </a>
+    </nav>
+    <!-- Discreto a propósito: no debe competir con el botón principal de la portada -->
+    <a class="boton boton-contorno cta" href="#contacto">Contacto</a>
+    <button class="hamburguesa" type="button" aria-controls="menu-principal" aria-expanded="false" data-hamburguesa>
+      <span class="solo-lector">Abrir menú</span>
+      <Icono nombre="menu" clase="icono-abrir" />
+      <Icono nombre="cerrar" clase="icono-cerrar" />
+    </button>
+  </div>
+</header>
+
+<script>
+  // Al bajar un poco, el encabezado toma fondo de vidrio para que el texto se lea sobre el contenido.
+  const encabezado = document.querySelector<HTMLElement>('[data-encabezado]')!;
+  const alHacerScroll = () => encabezado.classList.toggle('con-fondo', window.scrollY > 24);
+  alHacerScroll();
+  window.addEventListener('scroll', alHacerScroll, { passive: true });
+
+  // Menú de celular: abre/cierra y se cierra al elegir una sección.
+  const boton = document.querySelector<HTMLButtonElement>('[data-hamburguesa]')!;
+  const alternar = (abrir: boolean) => {
+    encabezado.classList.toggle('abierto', abrir);
+    boton.setAttribute('aria-expanded', String(abrir));
+    document.body.style.overflow = abrir ? 'hidden' : '';
+  };
+  boton.addEventListener('click', () => alternar(!encabezado.classList.contains('abierto')));
+  encabezado.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', () => alternar(false)));
+</script>
+
+<style>
+  .encabezado {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .encabezado.con-fondo,
+  .encabezado.abierto {
+    background: rgba(6, 11, 31, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-color: var(--borde);
+  }
+  .barra {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 76px;
+  }
+  .menu {
+    display: flex;
+    gap: 30px;
+    margin-left: auto;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--texto-suave);
+  }
+  .menu a:not(.boton) {
+    transition: color 0.2s;
+  }
+  .menu a:not(.boton):hover {
+    color: #fff;
+  }
+  .cta {
+    min-height: 44px;
+    padding: 0 18px;
+  }
+  .menu-cta-movil,
+  .hamburguesa {
+    display: none;
+  }
+  .hamburguesa {
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: 12px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+  .hamburguesa :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+  .hamburguesa :global(.icono-cerrar) {
+    display: none;
+  }
+  .abierto .hamburguesa :global(.icono-abrir) {
+    display: none;
+  }
+  .abierto .hamburguesa :global(.icono-cerrar) {
+    display: block;
+  }
+
+  @media (max-width: 940px) {
+    .cta {
+      display: none;
+    }
+    .hamburguesa {
+      display: inline-flex;
+    }
+    .menu {
+      /* Ojo: el backdrop-filter del encabezado hace que este "fixed" se mida contra el encabezado
+         y no contra la pantalla. Por eso el alto se da explícito en vez de usar bottom: 0. */
+      position: fixed;
+      top: 76px;
+      left: 0;
+      right: 0;
+      height: calc(100dvh - 76px);
+      flex-direction: column;
+      gap: 6px;
+      padding: 24px 20px;
+      background: var(--azul-950);
+      font-size: 20px;
+      color: #fff;
+      transform: translateY(-8px);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.25s,
+        transform 0.25s,
+        visibility 0.25s;
+    }
+    .menu a:not(.boton) {
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--borde);
+    }
+    .menu-cta-movil {
+      display: inline-flex;
+      margin-top: 20px;
+    }
+    .abierto .menu {
+      opacity: 1;
+      transform: none;
+      visibility: visible;
+    }
+  }
+</style>

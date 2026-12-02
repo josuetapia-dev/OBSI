@@ -1,0 +1,169 @@
+---
+/**
+ * Sección de servicios.
+ * Responsabilidad: mostrar los 4 servicios en tarjetas de vidrio y una franja para proyectos a la medida.
+ * Los textos vienen de src/data/sitio.ts. Lo usa src/pages/index.astro.
+ */
+import Icono from './Icono.astro';
+import { servicios, enlaceWhatsApp } from '../data/sitio';
+---
+
+<section class="seccion" id="servicios">
+  <div class="contenedor">
+    <header class="seccion-cabecera">
+      <span class="etiqueta" data-anim="subir">Servicios</span>
+      <h2 data-anim="titulo">Lo que construimos para ti</h2>
+      <p data-anim="subir">Desde la idea hasta la app en manos de tus clientes. Elige por dónde empezar.</p>
+    </header>
+
+    <div class="rejilla" data-anim="escalonado">
+      {
+        servicios.map((s) => (
+          <article class="tarjeta vidrio">
+            <div class="icono">
+              <Icono nombre={s.icono as any} />
+            </div>
+            <h3>{s.titulo}</h3>
+            <p>{s.resumen}</p>
+            <ul>
+              {s.puntos.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+            <a class="enlace" href={enlaceWhatsApp(`Hola OBSI, me interesa: ${s.titulo}.`)} target="_blank" rel="noopener">
+              Cotizar <Icono nombre="flecha" />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="franja-medida vidrio" data-anim="cortina">
+      <div>
+        <h3>¿Tienes una idea que no encaja en ninguna caja?</h3>
+        <p>Cuéntanos qué necesitas y armamos una propuesta solo para ti, sin compromiso.</p>
+      </div>
+      <a class="boton boton-principal" href={enlaceWhatsApp('Hola OBSI, tengo una idea y quiero una propuesta.')} target="_blank" rel="noopener">
+        Pedir propuesta <Icono nombre="flecha" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Son 4 servicios: 4 columnas en pantalla ancha, 2×2 en medianas y 1 en celular,
+     para que nunca quede una tarjeta sola en la última fila. */
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  @media (min-width: 1120px) {
+    .rejilla {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 620px) {
+    .rejilla {
+      grid-template-columns: 1fr;
+    }
+  }
+  .tarjeta {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 26px;
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .tarjeta:hover {
+    transform: translateY(-6px);
+    border-color: var(--borde-fuerte);
+    box-shadow: 0 30px 60px -30px rgba(33, 71, 214, 0.8);
+  }
+  .icono {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 22px;
+    border-radius: 16px;
+    background: linear-gradient(140deg, var(--azul-400), var(--azul-700));
+    color: #fff;
+    box-shadow: 0 10px 24px -10px rgba(77, 116, 240, 0.9);
+  }
+  .icono :global(svg) {
+    width: 26px;
+    height: 26px;
+  }
+  h3 {
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .tarjeta > p {
+    margin-top: 10px;
+    color: var(--texto-suave);
+    font-size: 16px;
+  }
+  ul {
+    margin: 18px 0 24px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--azul-200);
+  }
+  li {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  li::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--acento);
+    translate: 0 -2px;
+  }
+  .enlace {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--fuente-titulo);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--acento);
+  }
+  .enlace :global(svg) {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s;
+  }
+  .enlace:hover :global(svg) {
+    transform: translate(2px, -2px);
+  }
+  .franja-medida {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 20px;
+    padding: 32px 36px;
+    background:
+      radial-gradient(80% 140% at 100% 0%, rgba(62, 224, 240, 0.16), transparent 60%),
+      linear-gradient(160deg, rgba(33, 71, 214, 0.3), rgba(10, 22, 64, 0.4));
+  }
+  .franja-medida h3 {
+    font-size: 24px;
+  }
+  .franja-medida p {
+    margin-top: 6px;
+    color: var(--texto-suave);
+  }
+</style>

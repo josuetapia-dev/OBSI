@@ -1,0 +1,274 @@
+/*
+ * Estilos globales de OBSI.
+ * Responsabilidad: definir la paleta (tokens), la tipografía y las piezas reutilizables
+ * (botones, tarjetas de vidrio, encabezados de sección). Lo importa src/layouts/Base.astro.
+ * Para cambiar un color en todo el sitio basta con cambiar su variable aquí.
+ */
+
+:root {
+  /* Escala azul rey: 950 es el fondo, 600 es el color de marca (la camisa). */
+  --azul-950: #060b1f;
+  --azul-900: #0a1640;
+  --azul-800: #11236e;
+  --azul-700: #1a34a8;
+  --azul-600: #2147d6;
+  --azul-400: #4d74f0;
+  --azul-200: #c9d6fc;
+  --azul-50: #eef2ff;
+  /* Acento para resaltar palabras y detalles. Si se prefiere el verde del logo anterior, cambiar aquí. */
+  --acento: #3ee0f0;
+  --whatsapp: #1fae5b;
+
+  --texto: #f2f5ff;
+  --texto-suave: #a9b6dc;
+  --texto-tenue: #7383b3;
+  --borde: rgba(201, 214, 252, 0.12);
+  --borde-fuerte: rgba(201, 214, 252, 0.24);
+  --vidrio: rgba(17, 35, 110, 0.28);
+
+  --fuente-titulo: 'Sora', system-ui, sans-serif;
+  --fuente-texto: 'Manrope', system-ui, sans-serif;
+  --fuente-marca: 'Michroma', 'Sora', sans-serif;
+
+  --radio: 20px;
+  --ancho: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* deja espacio al encabezado fijo cuando se salta a un #ancla */
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background: var(--azul-950);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulo);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+.contenedor {
+  width: min(var(--ancho), 100% - 40px);
+  margin-inline: auto;
+}
+
+.seccion {
+  /* Antes era hasta 140px arriba y abajo: entre dos secciones quedaban ~280px vacíos. */
+  padding: clamp(48px, 6vw, 80px) 0;
+  position: relative;
+}
+
+/* Encabezado de cada sección: etiqueta pequeña + título + texto corto */
+.seccion-cabecera {
+  max-width: 680px;
+  margin: 0 auto clamp(32px, 5vw, 52px);
+  text-align: center;
+}
+.seccion-cabecera h2 {
+  font-size: clamp(32px, 4.6vw, 52px);
+  font-weight: 700;
+}
+.seccion-cabecera p {
+  margin-top: 16px;
+  color: var(--texto-suave);
+  font-size: 18px;
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 999px;
+  background: rgba(33, 71, 214, 0.14);
+  color: var(--azul-200);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.etiqueta::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acento);
+  box-shadow: 0 0 10px var(--acento);
+}
+
+.resalte {
+  background: linear-gradient(90deg, var(--azul-400), var(--acento));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Botones: pastilla redondeada como en la referencia */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--fuente-titulo);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.boton:hover {
+  transform: translateY(-2px);
+}
+.boton svg {
+  width: 20px;
+  height: 20px;
+}
+.boton-principal {
+  background: var(--azul-600);
+  color: #fff;
+  box-shadow: 0 10px 30px -10px rgba(33, 71, 214, 0.9);
+}
+.boton-principal:hover {
+  background: var(--azul-400);
+  box-shadow: 0 14px 36px -10px rgba(77, 116, 240, 0.9);
+}
+/* Contorno fino translúcido: para acciones discretas como "Contacto" en la barra superior */
+.boton-contorno {
+  background: transparent;
+  border-color: var(--borde-fuerte);
+  color: var(--texto);
+}
+.boton-contorno:hover {
+  border-color: var(--azul-400);
+  background: rgba(33, 71, 214, 0.18);
+}
+/* Botón blanco: el principal cuando el fondo ya es azul rey (caja del llamado final) */
+.boton-claro {
+  background: #fff;
+  color: var(--azul-800);
+  box-shadow: 0 10px 30px -12px rgba(6, 11, 31, 0.8);
+}
+.boton-claro:hover {
+  background: var(--azul-50);
+}
+/* Verde WhatsApp: se reserva para el botón flotante, donde el verde ayuda a reconocerlo */
+.boton-whatsapp {
+  background: var(--whatsapp);
+  color: #fff;
+  box-shadow: 0 10px 30px -12px rgba(31, 174, 91, 0.9);
+}
+.boton-whatsapp:hover {
+  background: #23c467;
+}
+.boton-secundario {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--borde-fuerte);
+  color: var(--texto);
+}
+.boton-secundario:hover {
+  border-color: var(--azul-200);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Tarjeta de vidrio: fondo translúcido + borde fino + desenfoque */
+.vidrio {
+  background: linear-gradient(160deg, rgba(33, 71, 214, 0.16), rgba(10, 22, 64, 0.35));
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ---------- Animaciones al hacer scroll (las controla src/scripts/animaciones.ts) ----------
+ * La clase .anim la pone un script en el <head> solo si el visitante NO pidió menos movimiento.
+ * Mientras tanto, lo que se va a animar queda oculto para que no "parpadee" antes de animarse.
+ * Si el script de animación falla, a los 2.5 s se quita .anim y todo se ve normal.
+ */
+.anim [data-anim] {
+  visibility: hidden;
+}
+/* Panel de color que barre una imagen como un telón */
+.telon {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(100deg, var(--azul-600), var(--azul-400) 60%, var(--acento));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+/* Línea que se oculta con una máscara para que el texto "suba" desde abajo */
+.linea-mascara {
+  padding-bottom: 0.08em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Respeta a quien pidió menos movimiento en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

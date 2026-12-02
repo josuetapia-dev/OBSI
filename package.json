@@ -1,0 +1,17 @@
+{
+  "name": "obsi-web",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@dicebear/collection": "^9.4.2",
+    "@dicebear/core": "^9.4.3",
+    "astro": "^7.4.14",
+    "gsap": "^3.15.1"
+  }
+}

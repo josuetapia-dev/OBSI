@@ -1,0 +1,31 @@
+---
+/**
+ * Página de inicio de OBSI.
+ * Responsabilidad: acomodar las secciones en orden. Cada sección es un componente en src/components/.
+ * El orden sigue la estructura de la referencia: portada → servicios → proceso → (proyectos) → equipo → dudas → llamado.
+ */
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Portada from '../components/Portada.astro';
+import Servicios from '../components/Servicios.astro';
+import Proceso from '../components/Proceso.astro';
+import Proyectos from '../components/Proyectos.astro';
+import Equipo from '../components/Equipo.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Llamado from '../components/Llamado.astro';
+import Pie from '../components/Pie.astro';
+---
+
+<Base>
+  <Encabezado />
+  <main>
+    <Portada />
+    <Servicios />
+    <Proceso />
+    <Proyectos />
+    <Equipo />
+    <Preguntas />
+    <Llamado />
+  </main>
+  <Pie />
+</Base>

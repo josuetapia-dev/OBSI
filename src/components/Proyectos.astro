@@ -1,0 +1,272 @@
+---
+/**
+ * Sección de proyectos (portafolio).
+ * Responsabilidad: mostrar casos reales como prueba de lo que OBSI sabe hacer.
+ * La referencia (deltatasker) no tiene esta sección; para un equipo de desarrollo es la mejor carta de presentación.
+ * Cada proyecto se presenta como "caso destacado": a un lado el reto y la solución, al otro las capturas
+ * (una pantalla grande con un celular encima). Datos en src/data/sitio.ts. Lo usa src/pages/index.astro.
+ */
+import Icono from './Icono.astro';
+import { proyectos, enlaceWhatsApp } from '../data/sitio';
+---
+
+<section class="seccion" id="proyectos">
+  <div class="contenedor">
+    <header class="seccion-cabecera">
+      <span class="etiqueta" data-anim="subir">Proyectos</span>
+      <h2 data-anim="titulo">Lo que estamos construyendo</h2>
+      <p data-anim="subir">Software real, para empresas reales de Veracruz.</p>
+    </header>
+
+    {
+      proyectos.map((p) => (
+        <article class="caso vidrio" id={p.id} data-anim="cortina">
+          <div class="texto" data-anim="escalonado">
+            <div class="cliente">
+              <img src={p.logo} alt="" width="48" height="48" loading="lazy" />
+              <div>
+                <strong>{p.cliente}</strong>
+                <span>{p.ubicacion}</span>
+              </div>
+            </div>
+
+            <span class="estado">{p.estado}</span>
+            <h3>{p.titulo}</h3>
+            <p class="resumen">{p.resumen}</p>
+
+            <p class="reto">
+              <strong>El reto:</strong> {p.reto}
+            </p>
+
+            <ul class="puntos">
+              {p.puntos.map((punto) => (
+                <li>{punto}</li>
+              ))}
+            </ul>
+
+            <ul class="tecnologias" aria-label="Tecnologías">
+              {p.tecnologias.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+
+            {p.enlace && (
+              <a class="boton boton-secundario" href={p.enlace} target="_blank" rel="noopener">
+                Conoce el proyecto <Icono nombre="flecha" />
+              </a>
+            )}
+          </div>
+
+          <div class="capturas">
+            <figure class="pantalla" data-anim="telon">
+              <img src={p.imagenPrincipal.src} alt={p.imagenPrincipal.alt} width="1400" height="788" loading="lazy" />
+            </figure>
+            <figure class="celular" data-anim="telon">
+              <img src={p.imagenMovil.src} alt={p.imagenMovil.alt} width="600" height="1298" loading="lazy" />
+            </figure>
+            <div class="galeria">
+              {p.galeria.map((g) => (
+                <figure data-anim="telon">
+                  <img src={g.src} alt={g.alt} width="1400" height="788" loading="lazy" />
+                </figure>
+              ))}
+            </div>
+            <p class="nota">Las pantallas muestran datos de ejemplo.</p>
+          </div>
+        </article>
+      ))
+    }
+
+    <div class="siguiente" data-anim="subir">
+      <p>¿Tu empresa sigue con papel y hojas de cálculo? <strong>Tu proyecto puede ser el siguiente.</strong></p>
+      <a class="boton boton-principal" href={enlaceWhatsApp('Hola OBSI, vi el proyecto de Gaya Calidad y quiero algo similar.')} target="_blank" rel="noopener">
+        Platiquemos <Icono nombre="flecha" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .caso {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(28px, 4vw, 56px);
+    padding: clamp(26px, 4vw, 48px);
+    border-radius: 28px;
+    background:
+      radial-gradient(70% 60% at 100% 0%, rgba(62, 224, 240, 0.1), transparent 60%),
+      linear-gradient(160deg, rgba(33, 71, 214, 0.18), rgba(10, 22, 64, 0.4));
+  }
+
+  /* ---------- Columna de texto ---------- */
+  .cliente {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+  .cliente img {
+    border-radius: 12px;
+    background: #fff;
+    padding: 4px;
+  }
+  .cliente strong {
+    display: block;
+    font-family: var(--fuente-titulo);
+    font-size: 15px;
+  }
+  .cliente span {
+    font-size: 14px;
+    color: var(--texto-tenue);
+  }
+  .estado {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(62, 224, 240, 0.35);
+    color: var(--acento);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  h3 {
+    margin-top: 14px;
+    font-size: clamp(30px, 3.6vw, 42px);
+  }
+  .resumen {
+    margin-top: 12px;
+    font-size: 18px;
+    color: var(--azul-200);
+  }
+  .reto {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-left: 2px solid var(--azul-400);
+    background: rgba(6, 11, 31, 0.35);
+    color: var(--texto-suave);
+    font-size: 15px;
+  }
+  .reto strong {
+    color: #fff;
+  }
+  .puntos {
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .puntos li {
+    display: flex;
+    gap: 10px;
+  }
+  .puntos li::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: 9px;
+    border-radius: 50%;
+    background: var(--acento);
+  }
+  .tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 28px;
+    padding: 0;
+    list-style: none;
+  }
+  .tecnologias li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(77, 116, 240, 0.14);
+    border: 1px solid var(--borde);
+    font-size: 13px;
+    color: var(--azul-200);
+  }
+  .boton :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* ---------- Columna de capturas ---------- */
+  .capturas {
+    position: relative;
+    align-self: center;
+  }
+  figure {
+    margin: 0;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+  }
+  .pantalla {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 6px solid #0d1530;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+    margin-right: 12%;
+  }
+  /* El celular se monta sobre la esquina de la pantalla grande */
+  .celular {
+    position: absolute;
+    right: 0;
+    top: 18%;
+    width: 26%;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 5px solid #0d1530;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9);
+    rotate: 3deg;
+  }
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+    margin-right: 12%;
+  }
+  .galeria figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 4px solid #0d1530;
+  }
+  .nota {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--texto-tenue);
+  }
+
+  .siguiente {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px 24px;
+    margin-top: 36px;
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 18px;
+  }
+  .siguiente strong {
+    color: #fff;
+  }
+  .siguiente .boton :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .caso {
+      grid-template-columns: 1fr;
+    }
+    /* En pantallas chicas las capturas van primero: es lo que más llama la atención */
+    .capturas {
+      order: -1;
+    }
+  }
+</style>

@@ -1,0 +1,140 @@
+---
+/**
+ * Sección del equipo.
+ * Responsabilidad: poner cara a OBSI con avatares ilustrados (no fotos reales).
+ * Los avatares se generan con la librería DiceBear (estilo "Notionists", licencia CC0) AL CONSTRUIR el sitio:
+ * el navegador recibe una imagen SVG ya hecha, sin cargar la librería.
+ * La imagen se recorta con la forma de nube del logo (clip-path). Si un integrante no tiene
+ * opciones de avatar, se muestran sus iniciales. Datos en src/data/sitio.ts.
+ * Lo usa src/pages/index.astro.
+ */
+import { createAvatar } from '@dicebear/core';
+import { notionists } from '@dicebear/collection';
+import { equipo, type OpcionesAvatar } from '../data/sitio';
+
+/** Convierte un número (11) al nombre de variante que espera DiceBear ("variant11"). */
+const variante = (n: number) => [`variant${String(n).padStart(2, '0')}` as const];
+
+/** Genera el avatar como "data URI": una imagen SVG escrita dentro del propio src del <img>. */
+function generarAvatar(o: OpcionesAvatar) {
+  return createAvatar(notionists, {
+    size: 256,
+    backgroundColor: ['c9d6fc'],
+    // Ojos, cejas y nariz iguales para los tres: así se ven del mismo "equipo".
+    eyes: variante(1) as any,
+    brows: variante(1) as any,
+    nose: variante(1) as any,
+    hair: variante(o.cabello) as any,
+    body: variante(o.ropa) as any,
+    lips: variante(o.boca) as any,
+    // Sin gestos ni íconos en la ropa: más sobrio.
+    gestureProbability: 0,
+    bodyIconProbability: 0,
+    glasses: o.lentes ? (variante(o.lentes) as any) : undefined,
+    glassesProbability: o.lentes ? 100 : 0,
+    beard: o.barba ? (variante(o.barba) as any) : undefined,
+    beardProbability: o.barba ? 100 : 0,
+  }).toDataUri();
+}
+
+/**
+ * Iniciales = primera letra del nombre + primera letra del apellido paterno.
+ * En México el nombre completo termina en "paterno materno", así que el paterno es la penúltima palabra:
+ * "Josué Pérez Tapia" → JP · "Ángel de Gabriel Aparicio Maldonado" → ÁA.
+ */
+const iniciales = (nombre: string) => {
+  const partes = nombre.trim().split(/\s+/);
+  const paterno = partes.length >= 3 ? partes[partes.length - 2] : partes[partes.length - 1];
+  return (partes[0][0] + (partes.length > 1 ? paterno[0] : '')).toUpperCase();
+};
+---
+
+<section class="seccion equipo" id="equipo">
+  <!-- Forma de nube del logo, en coordenadas de 0 a 1 para que se ajuste a cualquier tamaño. -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <clipPath id="forma-nube" clipPathUnits="objectBoundingBox">
+      <path d="M0.5 0.125 C0.645 0.109 0.766 0.18 0.805 0.305 C0.883 0.359 0.914 0.469 0.879 0.57 C0.883 0.703 0.789 0.82 0.656 0.844 C0.586 0.898 0.461 0.91 0.383 0.859 C0.25 0.867 0.141 0.773 0.129 0.648 C0.078 0.57 0.086 0.445 0.156 0.383 C0.172 0.242 0.332 0.137 0.5 0.125 Z" transform="translate(-0.13 -0.1) scale(1.26 1.22)" />
+    </clipPath>
+  </svg>
+
+  <div class="contenedor">
+    <header class="seccion-cabecera">
+      <span class="etiqueta" data-anim="subir">Tu equipo</span>
+      <h2 data-anim="titulo">Las personas detrás de OBSI</h2>
+      <p data-anim="subir">Desarrolladores de Veracruz que trabajan contigo de principio a fin.</p>
+    </header>
+
+    <div class="rejilla" data-anim="escalonado">
+      {
+        equipo.map((m) => (
+          <article class="persona vidrio">
+            <div class="avatar" data-anim-avatar>
+              {m.avatar ? (
+                <img src={generarAvatar(m.avatar)} alt={`Avatar ilustrado de ${m.nombre}`} width="172" height="172" loading="lazy" />
+              ) : (
+                <span>{iniciales(m.nombre)}</span>
+              )}
+            </div>
+            <span class="rol">{m.rol}</span>
+            <h3>{m.nombre}</h3>
+            <p>{m.bio}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+  }
+  .persona {
+    padding: 34px 28px;
+    text-align: center;
+    /* solo transform: la opacidad la anima GSAP y una transición CSS encima la volvería lenta */
+    transition: transform 0.3s ease;
+  }
+  .persona:hover {
+    transform: translateY(-6px);
+  }
+  .avatar {
+    width: 172px;
+    height: 172px;
+    margin: 0 auto 22px;
+    display: grid;
+    place-items: center;
+    clip-path: url(#forma-nube);
+    background: linear-gradient(140deg, var(--azul-400), var(--azul-800));
+  }
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .avatar span {
+    font-family: var(--fuente-marca);
+    font-size: 34px;
+    color: #fff;
+  }
+  .rol {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(62, 224, 240, 0.12);
+    color: var(--acento);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  h3 {
+    margin-top: 12px;
+    font-size: 22px;
+  }
+  p {
+    margin-top: 8px;
+    color: var(--texto-suave);
+    font-size: 16px;
+  }
+</style>

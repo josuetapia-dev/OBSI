@@ -1,0 +1,101 @@
+---
+/**
+ * Sección "Cómo trabajamos": 3 pasos numerados.
+ * Responsabilidad: quitarle al cliente el miedo a "no sé cómo empezar".
+ * Los textos vienen de src/data/sitio.ts. Lo usa src/pages/index.astro.
+ */
+import { pasos } from '../data/sitio';
+---
+
+<section class="seccion proceso" id="proceso">
+  <div class="contenedor">
+    <header class="seccion-cabecera">
+      <span class="etiqueta" data-anim="subir">Cómo trabajamos</span>
+      <h2 data-anim="titulo">Tú nos cuentas, nosotros lo hacemos funcionar</h2>
+      <p data-anim="subir">Un proceso claro, con avances que puedes ver desde la primera semana.</p>
+    </header>
+
+    <!-- Línea que se llena conforme bajas por los pasos (la anima GSAP con scrub) -->
+    <div class="progreso" aria-hidden="true"><span data-anim-progreso></span></div>
+    <ol class="pasos" data-anim="escalonado">
+      {
+        pasos.map((p, i) => (
+          <li class="paso">
+            <span class="numero">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .proceso {
+    background: linear-gradient(180deg, transparent, rgba(10, 22, 64, 0.6) 50%, transparent);
+  }
+  .progreso {
+    height: 2px;
+    margin-bottom: -2px;
+    background: var(--borde);
+    position: relative;
+    z-index: 1;
+  }
+  .progreso span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--azul-400), var(--acento));
+    box-shadow: 0 0 16px var(--acento);
+    transform-origin: left;
+  }
+  /* en celular los pasos se apilan y la línea horizontal ya no tiene sentido */
+  @media (max-width: 860px) {
+    .progreso {
+      display: none;
+    }
+  }
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: paso;
+    position: relative;
+  }
+  .paso {
+    position: relative;
+    padding: 34px 28px 30px;
+    border-top: 1px solid var(--borde-fuerte);
+  }
+  /* línea luminosa sobre el borde superior de cada paso */
+  .paso::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 72px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--acento), transparent);
+    box-shadow: 0 0 14px var(--acento);
+  }
+  .numero {
+    display: block;
+    font-family: var(--fuente-marca);
+    font-size: 40px;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--azul-400);
+    margin-bottom: 20px;
+  }
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+  }
+  p {
+    margin-top: 10px;
+    color: var(--texto-suave);
+  }
+</style>

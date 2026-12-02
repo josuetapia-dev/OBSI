@@ -1,0 +1,67 @@
+---
+/**
+ * Llamado final a la acción, antes del pie de página.
+ * Responsabilidad: dar un último empujón para escribir por WhatsApp o por correo.
+ * Lo usa src/pages/index.astro.
+ */
+import Icono from './Icono.astro';
+import { contacto, enlaceWhatsApp } from '../data/sitio';
+---
+
+<section class="seccion llamado" id="contacto">
+  <div class="contenedor">
+    <div class="caja" data-anim="abrir">
+      <img class="isotipo" src="/marca/obsi-icono.svg" alt="" width="96" height="96" />
+      <h2 data-anim="titulo">Empecemos con una plática</h2>
+      <p data-anim="subir">Cuéntanos tu idea. Te respondemos con una propuesta clara, sin compromiso.</p>
+      <div class="acciones" data-anim="subir">
+        <a class="boton boton-claro" href={enlaceWhatsApp()} target="_blank" rel="noopener">
+          <Icono nombre="whatsapp" /> Escríbenos por WhatsApp
+        </a>
+        <a class="boton boton-secundario" href={`mailto:${contacto.correo}`}>
+          <Icono nombre="correo" /> {contacto.correo}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .caja {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(48px, 8vw, 90px) 24px;
+    border-radius: 32px;
+    text-align: center;
+    border: 1px solid var(--borde-fuerte);
+    background:
+      radial-gradient(60% 90% at 50% 0%, rgba(62, 224, 240, 0.18), transparent 70%),
+      linear-gradient(160deg, var(--azul-700), var(--azul-900));
+  }
+  .isotipo {
+    margin: 0 auto 26px;
+    filter: drop-shadow(0 10px 30px rgba(62, 224, 240, 0.35));
+    animation: flotar 6s ease-in-out infinite;
+  }
+  @keyframes flotar {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  h2 {
+    font-size: clamp(32px, 5vw, 54px);
+  }
+  p {
+    max-width: 520px;
+    margin: 16px auto 0;
+    color: var(--azul-200);
+    font-size: 18px;
+  }
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 34px;
+  }
+</style>
