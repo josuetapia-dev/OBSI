@@ -28,7 +28,7 @@ flowchart LR
   estilos[global.css<br/>paleta y botones] --> comp
   comp --> pagina[pages/index.astro]
   pagina -->|npm run build| dist[dist/ HTML estático]
-  dist --> hosting[Netlify / Vercel / GitHub Pages]
+  dist -->|npx wrangler deploy| hosting[Cloudflare<br/>obsi.0bsi.workers.dev]
 ```
 
 ## Cómo cambiar cosas comunes
@@ -39,7 +39,7 @@ flowchart LR
 - **Ver las animaciones completas con Windows en "reducir movimiento":** abrir el sitio con `?movimiento=completo`.
 - **Agregar un proyecto:** crear `public/proyectos/<nombre>/` con capturas en `.webp` y agregar un objeto a `proyectos` en `sitio.ts`, copiando la forma del de Gaya Calidad (cliente, reto, puntos, tecnologías, imágenes, enlace).
 - **Redes sociales:** poner el enlace en `contacto.redes`; las que sigan con `'#'` no se muestran.
-- **Publicar:** conectar el repositorio en Netlify; `netlify.toml` ya le dice que corra `npm run build` y publique `dist/`.
+- **Publicar:** hacer `git push` a `main`. Cloudflare lo construye y lo publica en https://obsi.0bsi.workers.dev (configuración en `wrangler.jsonc`; el nombre del Worker debe coincidir con el del panel). Cada push es un build; el plan gratis permite muchos, pero conviene juntar cambios.
 - **Colores:** variables al inicio de `src/styles/global.css`.
 - **Logo:** el isotipo es `public/marca/obsi-isotipo.webp` (sin fondo). Para cambiarlo, reemplazar ese archivo y `favicon-64.png` / `apple-touch-icon.png`. Si cambia la proporción, ajustar `442 / 486` en `Logo.astro`. Ver `marca-para-gemini/PROMPT-GEMINI.md`.
 
@@ -70,3 +70,5 @@ flowchart LR
 - [006 — Recargar la página vuelve al inicio](../bitacora/006-recargar-vuelve-al-inicio.md)
 - [007 — El botón de WhatsApp ya no se encima con la etiqueta de Netlify](../bitacora/007-boton-whatsapp-sobre-etiqueta-netlify.md)
 - [008 — Logo nuevo: cristal azul](../bitacora/008-logo-nuevo-cristal-azul.md)
+- [009 — "Conoce el proyecto" lleva a Gaya en Cloudflare](../bitacora/009-enlace-a-gaya-en-cloudflare.md)
+- [010 — El sitio de OBSI se publica en Cloudflare](../bitacora/010-obsi-en-cloudflare.md)

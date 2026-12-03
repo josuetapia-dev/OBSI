@@ -12,7 +12,7 @@ npm run dev       # http://localhost:4321
 ```bash
 npm run build     # genera la carpeta dist/
 ```
-Subir `dist/` a Netlify, Vercel o GitHub Pages (los tres detectan Astro automáticamente si se conecta el repositorio).
+Se publica en **Cloudflare** (https://obsi.0bsi.workers.dev): con cada `git push` a `main`, Cloudflare corre `npm run build` y `npx wrangler deploy`, que sube `dist/`. La configuración está en `wrangler.jsonc`.
 
 ## Dónde cambiar cosas
 - Textos, contacto, servicios, equipo y proyectos: `src/data/sitio.ts`

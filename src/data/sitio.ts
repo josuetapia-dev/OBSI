@@ -101,7 +101,8 @@ export const proyectos = [
       { src: '/proyectos/gaya/modulos-tableta.webp', alt: 'Etapas del lote en la pantalla táctil de planta' },
       { src: '/proyectos/gaya/panel-empleados.webp', alt: 'Panel web del administrador con la lista de empleados' },
     ],
-    enlace: 'https://gayacalidad.netlify.app/',
+    // Página de presentación de Gaya Calidad, en Cloudflare (antes en gayacalidad.netlify.app).
+    enlace: 'https://gayacalidad.0bsi.workers.dev/',
   },
 ];
 

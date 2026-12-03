@@ -1,0 +1,13 @@
+// Configuración de Cloudflare (Workers con archivos estáticos) para publicar el sitio de OBSI.
+// Cloudflare corre `npm run build` y luego `npx wrangler deploy`, que sube la carpeta dist/.
+// No hay código de servidor: solo archivos estáticos, y Cloudflare no cobra esas visitas.
+// Dirección: https://obsi.0bsi.workers.dev (nombre del Worker + subdominio de la cuenta).
+// Ver docs/decisiones/ADR-003-cloudflare-en-lugar-de-netlify.md
+{
+  // Debe ser igual al nombre del proyecto en el panel de Cloudflare.
+  "name": "obsi",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

@@ -17,6 +17,7 @@
 |---|---|---|
 | [ADR-001](decisiones/ADR-001-astro-como-framework.md) | Astro como framework del sitio | Aceptada |
 | [ADR-002](decisiones/ADR-002-gsap-y-dicebear.md) | GSAP para animaciones y DiceBear para avatares | Aceptada |
+| [ADR-003](decisiones/ADR-003-cloudflare-en-lugar-de-netlify.md) | Cloudflare en lugar de Netlify para publicar los sitios | Aceptada |
 
 ## Bitácora de implementación
 | # | Título | Fecha | Módulo |
@@ -29,6 +30,8 @@
 | [006](bitacora/006-recargar-vuelve-al-inicio.md) | Recargar la página vuelve al inicio | 2026-12-01 | sitio-web |
 | [007](bitacora/007-boton-whatsapp-sobre-etiqueta-netlify.md) | El botón de WhatsApp ya no se encima con la etiqueta de Netlify | 2026-12-02 | sitio-web |
 | [008](bitacora/008-logo-nuevo-cristal-azul.md) | Logo nuevo: cristal azul | 2026-12-02 | sitio-web |
+| [009](bitacora/009-enlace-a-gaya-en-cloudflare.md) | "Conoce el proyecto" lleva a Gaya en Cloudflare | 2026-12-03 | sitio-web |
+| [010](bitacora/010-obsi-en-cloudflare.md) | El sitio de OBSI se publica en Cloudflare | 2026-12-03 | sitio-web |
 
 ## Guías por módulo
 | Módulo | Guía |

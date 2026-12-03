@@ -1,8 +1,8 @@
 // Configuración de Astro para el sitio de OBSI.
-// Es un sitio estático: `npm run build` genera HTML/CSS/JS en dist/ listo para Netlify, Vercel o GitHub Pages.
+// Es un sitio estático: `npm run build` genera HTML/CSS/JS en dist/.
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // El sitio se publica en Netlify. SUPUESTO: el subdominio exacto (obsi.netlify.app) se confirma al crear el sitio.
-  site: 'https://obsi.netlify.app',
+  // El sitio se publica en Cloudflare (wrangler.jsonc). Antes estaba en 0bsi.netlify.app.
+  site: 'https://obsi.0bsi.workers.dev',
 });
