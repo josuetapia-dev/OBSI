@@ -19,7 +19,7 @@ Una sola página (`src/pages/index.astro`) con estas secciones en orden:
 | Llamado final | `Llamado.astro` | — |
 | Pie + botón flotante de WhatsApp | `Pie.astro` | — |
 
-Piezas compartidas: `Logo.astro`, `Icono.astro`, `layouts/Base.astro`, `styles/global.css`, `scripts/aparecer.ts`.
+Piezas compartidas: `Logo.astro`, `Icono.astro`, `layouts/Base.astro`, `styles/global.css`, `scripts/animaciones.ts`.
 
 ## Flujo completo
 ```mermaid
@@ -41,7 +41,7 @@ flowchart LR
 - **Redes sociales:** poner el enlace en `contacto.redes`; las que sigan con `'#'` no se muestran.
 - **Publicar:** conectar el repositorio en Netlify; `netlify.toml` ya le dice que corra `npm run build` y publique `dist/`.
 - **Colores:** variables al inicio de `src/styles/global.css`.
-- **Logo:** reemplazar `public/marca/obsi-icono.svg` (o cambiar la ruta en `Logo.astro` si llega en PNG).
+- **Logo:** el isotipo es `public/marca/obsi-isotipo.webp` (sin fondo). Para cambiarlo, reemplazar ese archivo y `favicon-64.png` / `apple-touch-icon.png`. Si cambia la proporción, ajustar `442 / 486` en `Logo.astro`. Ver `marca-para-gemini/PROMPT-GEMINI.md`.
 
 ## Paleta
 | Nombre | Color | Uso |
@@ -68,3 +68,5 @@ flowchart LR
 - [004 — Animaciones tipo cortina, avatares DiceBear y menos espacio](../bitacora/004-animaciones-cortina-y-avatares-dicebear.md)
 - [005 — Portada más sobria y un solo botón protagonista](../bitacora/005-portada-sobria-y-un-solo-boton.md)
 - [006 — Recargar la página vuelve al inicio](../bitacora/006-recargar-vuelve-al-inicio.md)
+- [007 — El botón de WhatsApp ya no se encima con la etiqueta de Netlify](../bitacora/007-boton-whatsapp-sobre-etiqueta-netlify.md)
+- [008 — Logo nuevo: cristal azul](../bitacora/008-logo-nuevo-cristal-azul.md)

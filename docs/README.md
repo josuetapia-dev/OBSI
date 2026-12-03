@@ -27,6 +27,8 @@
 | [004](bitacora/004-animaciones-cortina-y-avatares-dicebear.md) | Animaciones tipo cortina, avatares DiceBear y menos espacio | 2026-12-01 | sitio-web |
 | [005](bitacora/005-portada-sobria-y-un-solo-boton.md) | Portada más sobria y un solo botón protagonista | 2026-12-01 | sitio-web |
 | [006](bitacora/006-recargar-vuelve-al-inicio.md) | Recargar la página vuelve al inicio | 2026-12-01 | sitio-web |
+| [007](bitacora/007-boton-whatsapp-sobre-etiqueta-netlify.md) | El botón de WhatsApp ya no se encima con la etiqueta de Netlify | 2026-12-02 | sitio-web |
+| [008](bitacora/008-logo-nuevo-cristal-azul.md) | Logo nuevo: cristal azul | 2026-12-02 | sitio-web |
 
 ## Guías por módulo
 | Módulo | Guía |

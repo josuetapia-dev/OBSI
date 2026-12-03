@@ -73,6 +73,14 @@ const redes = [
 </a>
 
 <script>
+  // En el plan gratis, Netlify agrega a la página su etiqueta "Powered by Netlify" en la esquina
+  // inferior derecha (un <script data-nf-variant="public">). Si está, se marca el <html> para
+  // subir el botón de WhatsApp por encima de la etiqueta y no se encimen.
+  // En local (npm run dev) la etiqueta no existe y el botón queda en su lugar normal.
+  if (document.querySelector('script[data-nf-variant="public"]')) {
+    document.documentElement.classList.add('con-sello-netlify');
+  }
+
   const flotante = document.querySelector<HTMLElement>('[data-flotante]')!;
   const portada = document.querySelector('.portada');
   if (!portada || !('IntersectionObserver' in window)) {
@@ -202,6 +210,14 @@ const redes = [
   .flotante :global(svg) {
     width: 30px;
     height: 30px;
+  }
+  /* Con la etiqueta de Netlify (unos 52 px de alto, a 18 px del borde inferior):
+     el botón sube por encima de ella y el pie deja espacio para que no tape el texto legal. */
+  :global(.con-sello-netlify) .flotante {
+    bottom: 90px;
+  }
+  :global(.con-sello-netlify) .pie {
+    padding-bottom: 100px;
   }
 
   @media (max-width: 860px) {
